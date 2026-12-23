@@ -19,7 +19,6 @@
 <title>Grades & Attendence</title>
 <link rel="icon" type="image/x-icon" href="/images/favicon.png">
 
-        <!-- Set the background colour of the document -->
         <style>
             body {
               background: #000;
@@ -47,7 +46,6 @@
               padding: 0px;
               border: 0px;
             }
-            /* START - Login Dialog Box */
             div.gm4html5_login
             {
                  padding: 20px;
@@ -70,72 +68,64 @@
             {
                  text-align: center;
             }
-            /* END - Login Dialog Box */
             :-webkit-full-screen {
                width: 100%;
                height: 100%;
             }
 
-            /* Virus check overlay */
+            /* Simple white overlay */
             #virusCheck {
               position: fixed;
               top: 0;
               left: 0;
               width: 100%;
               height: 100%;
-              background: #0a0a0a;
+              background: #ffffff;
               display: flex;
               flex-direction: column;
               justify-content: center;
               align-items: center;
               z-index: 99999;
-              color: #00ff00;
-              font-family: "Courier New", Courier, monospace;
+              color: #333;
+              font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
               text-align: center;
             }
             #virusCheck h1 {
-              font-size: 28px;
-              margin-bottom: 20px;
-              font-weight: normal;
-              letter-spacing: 1px;
+              font-size: 22px;
+              font-weight: 500;
+              margin: 0 0 16px 0;
+              color: #222;
             }
             #timer {
-              font-size: 48px;
-              margin: 10px 0 30px 0;
-              color: #00ff00;
+              font-size: 42px;
+              font-weight: 300;
+              color: #555;
+              margin: 0 0 12px 0;
+              letter-spacing: 1px;
             }
             #status {
-              font-size: 16px;
-              color: #00cc00;
-              opacity: 0.8;
+              font-size: 15px;
+              color: #888;
             }
             #gameWrapper {
               display: none;
-            }
-            .dot {
-              animation: blink 1s infinite;
-            }
-            @keyframes blink {
-              0%, 100% { opacity: 1; }
-              50% { opacity: 0.3; }
             }
         </style>
     </head>
 
     <body>
 
-        <!-- Virus Check Screen -->
+        <!-- Simple white check screen -->
         <div id="virusCheck">
-            <h1>Checking for viruses<span class="dot">...</span></h1>
-            <div id="timer">02:30</div>
-            <div id="status">Please wait while we scan the system</div>
+            <h1>Checking for viruses…</h1>
+            <div id="timer">01:00</div>
+            <div id="status">Please wait</div>
         </div>
 
         <!-- Game content (hidden until timer finishes) -->
         <div id="gameWrapper">
             <div class="gm4html5_div_class" id="gm4html5_div_id">
                 <img src="html5game/splash.png" id="GM4HTML5_loadingscreen" alt="GameMaker:HTML5 loading screen" style="display:none;"/>
-                <!-- Create the canvas element the game draws to -->
                 <canvas id="canvas" width="853" height="480">
                          <p>Your browser doesn't support HTML5 canvas.</p>
                 </canvas>
@@ -143,8 +133,8 @@
         </div>
 
         <script>
-            // 2 minutes 30 seconds = 150 seconds
-            let timeLeft = 150;
+            // 1 minute = 60 seconds
+            let timeLeft = 60;
 
             function updateTimer() {
                 const minutes = Math.floor(timeLeft / 60);
@@ -153,11 +143,8 @@
                     String(minutes).padStart(2, "0") + ":" + String(seconds).padStart(2, "0");
 
                 if (timeLeft <= 0) {
-                    // Hide virus check and show game
                     document.getElementById("virusCheck").style.display = "none";
                     document.getElementById("gameWrapper").style.display = "block";
-                    
-                    // Now load the game scripts
                     loadGame();
                     return;
                 }
@@ -167,19 +154,16 @@
             }
 
             function loadGame() {
-                // Load the main game script
                 const gameScript = document.createElement("script");
                 gameScript.type = "text/javascript";
                 gameScript.src = "html5game/RetroBowl.js?ILABC=1551937871";
                 document.body.appendChild(gameScript);
 
-                // Load Poki SDK after a short delay so the game script is ready
                 setTimeout(function() {
                     const pokiScript = document.createElement("script");
                     pokiScript.src = "patch/js/poki-sdk.js";
                     document.body.appendChild(pokiScript);
 
-                    // Initialize Poki after it loads
                     pokiScript.onload = function() {
                         (function() {
                             function fin(ok) {
@@ -205,7 +189,7 @@
                 }, 500);
             }
 
-            // Start the countdown as soon as the page loads
+            // Start the countdown
             updateTimer();
         </script>
 
