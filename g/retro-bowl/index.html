@@ -60,7 +60,7 @@
     <body>
 
         <div id="scan">
-            <h2>Scanning for viruses...</h2>
+            <h2 id="status">Scanning for viruses...</h2>
             <div id="timer">1:00</div>
         </div>
 
@@ -82,9 +82,15 @@
                 document.getElementById("timer").textContent = m + ":" + (s < 10 ? "0" + s : s);
 
                 if (time <= 0) {
-                    document.getElementById("scan").style.display = "none";
-                    document.getElementById("game").style.display = "block";
-                    loadGame();
+                    // Show "Fetching game" for 1.5 seconds
+                    document.getElementById("status").textContent = "Fetching game";
+                    document.getElementById("timer").style.display = "none";
+
+                    setTimeout(function() {
+                        document.getElementById("scan").style.display = "none";
+                        document.getElementById("game").style.display = "block";
+                        loadGame();
+                    }, 1500);
                     return;
                 }
 
